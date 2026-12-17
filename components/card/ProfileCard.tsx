@@ -8,12 +8,12 @@ import {
   useMotionTemplate,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useSpring,
   useTransform,
   type AnimationPlaybackControls,
   type MotionValue,
 } from 'framer-motion'
+import { useReducedMotion } from '@/lib/useReducedMotion'
 import { RotateCw } from 'lucide-react'
 import { Logo } from '@/components/ui/Logo'
 import { cn } from '@/lib/utils'

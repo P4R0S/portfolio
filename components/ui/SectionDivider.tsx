@@ -1,6 +1,7 @@
 'use client'
 import { useRef } from 'react'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { motion, useInView } from 'framer-motion'
+import { useReducedMotion } from '@/lib/useReducedMotion'
 import { cn } from '@/lib/utils'
 
 // Animated motifs that sit in the gap between home-page sections, one per gap, each drawn from
@@ -27,7 +28,7 @@ const SIZES: Record<Variant, string> = {
 export function SectionDivider({ variant }: { variant: Variant }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { margin: '-40px' })
-  const reduce = useReducedMotion() ?? false
+  const reduce = useReducedMotion()
   const Motif = MOTIFS[variant]
 
   return (

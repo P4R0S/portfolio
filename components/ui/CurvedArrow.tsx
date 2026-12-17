@@ -1,5 +1,6 @@
 'use client'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useReducedMotion } from '@/lib/useReducedMotion'
 import { cn } from '@/lib/utils'
 
 // Hand-drawn style arrow that draws itself when scrolled into view, then nudges toward its
@@ -22,15 +23,16 @@ const SHAPES = {
 export function CurvedArrow({ variant, className }: { variant: 'side' | 'down'; className?: string }) {
   const reduce = useReducedMotion()
   const s = SHAPES[variant]
-  const draw = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { pathLength: 0, opacity: 0 },
-          whileInView: { pathLength: 1, opacity: 1 },
-          viewport: { once: true, amount: 0.8 },
-          transition: { pathLength: { duration: 0.9, delay, ease: 'easeInOut' as const }, opacity: { duration: 0.1, delay } },
-        }
+  // Same props in both modes: the server HTML starts hidden (`initial`), and `reduce` only turns
+  // true after hydration, so reduced motion shows the finished arrow at once instead of drawing it.
+  const draw = (delay: number) => ({
+    initial: { pathLength: 0, opacity: 0 },
+    whileInView: { pathLength: 1, opacity: 1 },
+    viewport: { once: true, amount: 0.8 },
+    transition: reduce
+      ? { duration: 0 }
+      : { pathLength: { duration: 0.9, delay, ease: 'easeInOut' as const }, opacity: { duration: 0.1, delay } },
+  })
 
   return (
     <motion.svg

@@ -109,7 +109,7 @@ never repeat the label. Errors appear inline under the field (`text-danger`, `ar
 - Motion that responds to the visitor is preferred: hover traces on project cards, the navbar scrollspy
   underline, the scroll-filled timeline, and the checkmark on the send button.
 - **Reduced motion:** framer-motion uses `MotionConfig reducedMotion="user"` plus `useReducedMotion()`
-  for drawn strokes. CSS keyframes are shortened by the global `prefers-reduced-motion` rule.
+  from `lib/useReducedMotion.ts` (hydration-safe; not framer-motion's own hook) for drawn strokes. CSS keyframes are shortened by the global `prefers-reduced-motion` rule.
   Everything must still look complete when it doesn't move.
 - **Profile card:** the one object that floats. It bobs slowly (CSS `pcard-float`, paused off-screen),
   leans toward the mouse, turns on drag with momentum and springs to the nearest face, and flips on

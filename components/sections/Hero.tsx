@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
-import { motion, AnimatePresence, animate, useReducedMotion } from 'framer-motion'
+import { motion, AnimatePresence, animate } from 'framer-motion'
+import { useReducedMotion } from '@/lib/useReducedMotion'
 import { ArrowRight, Download } from 'lucide-react'
 import { GlassCard } from '@/components/ui/GlassCard'
 import { GradientText } from '@/components/ui/GradientText'
