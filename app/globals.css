@@ -73,33 +73,19 @@
   --cv-side-ink: #ffffff;
   --cv-accent-on-bg: #d27474;      /* burgundy on the page background, dark: 5.5:1 */
 
-  /* Profile card (components/card/ProfileCard.tsx): graphite stock with fine circuit traces */
+  /* Profile card (components/card/ProfileCard.tsx): a datasheet on graphite stock */
   --pcard-stock: linear-gradient(160deg, #27272b 0%, #1e1e22 100%);
-  --pcard-stock-solid: #232327;
-  --pcard-trace: color-mix(in oklab, #7c8ca2 30%, transparent);
-  --pcard-pad: color-mix(in oklab, oklch(75% 0.183 55.934) 70%, transparent);
   --pcard-edge: #121214;
-  --pcard-line: color-mix(in oklab, #fff 9%, transparent);
+  --pcard-line: color-mix(in oklab, #fff 10%, transparent);
   --pcard-ink: #fafafa;
   --pcard-sub: oklch(86.9% 0.022 252.894);  /* 11:1 on the stock */
-  --pcard-muted: #8b96a8;
+  --pcard-soft: #a3afc0;                     /* 7.6:1 on the stock */
+  --pcard-muted: #8b96a8;                    /* 5.2:1 on the stock: labels */
+  --pcard-chip: #18181b;                     /* the chip body in the pinout */
+  --pcard-qr: #fffdf8;                       /* QR tile: dark modules on light, in both themes */
+  --pcard-qr-ink: #18181b;
   --pcard-sheen: rgb(255 255 255 / 0.035);
   --pcard-ground: rgb(0 0 0 / 0.5);
-
-  /* Stickers on the back of the profile card: printed vinyl, identical in both themes */
-  --stk-paper: #fffdf8;
-  --stk-ink: #1c1917;
-  --stk-dim: #3a3532;
-  --stk-cream: #f6e7cf;
-  --stk-coffee: #7a4a2b;
-  --stk-ember: #f97316;
-  --stk-gold: #e9b949;
-  --stk-yellow: #fcd34d;
-  --stk-red: #dc2626;
-  --stk-green: #4ade80;
-  --stk-night: #261c45;
-  --stk-navy: #1e2a44;
-  --stk-sky: #dbe8fb;
 
   /* Hero terminal (HeroTerminal.tsx): the amber CRT. Light mode swaps it for "Paper Ember". */
   --term-bg: rgba(13, 8, 0, 0.96);
@@ -178,14 +164,15 @@
 
   /* Profile card: off-white paper stock */
   --pcard-stock: linear-gradient(160deg, #ffffff 0%, #f8f4ee 100%);
-  --pcard-stock-solid: #fbf8f3;
-  --pcard-trace: rgb(107 107 116 / 0.22);
-  --pcard-pad: #ea580c;
   --pcard-edge: #e4dccf;
   --pcard-line: #e7e0d5;
   --pcard-ink: #18181b;
   --pcard-sub: #3f3f46;                     /* 10:1 on the stock */
-  --pcard-muted: #6b6b74;
+  --pcard-soft: #52525b;                    /* 7.4:1 on the stock */
+  --pcard-muted: #6b6b74;                   /* 5.1:1 on the stock */
+  --pcard-chip: #ffffff;
+  --pcard-qr: #ffffff;
+  --pcard-qr-ink: #18181b;
   --pcard-sheen: rgb(255 255 255 / 0.22);
   --pcard-ground: rgb(120 80 30 / 0.22);
 
@@ -445,7 +432,4 @@ body {
 .pcard-sheen {
   background-image: linear-gradient(115deg, transparent 25%, var(--pcard-sheen) 50%, transparent 75%);
   background-size: 300% 300%;
-}
-.pcard-sticker > svg {
-  filter: drop-shadow(0 0.12rem 0.18rem rgb(0 0 0 / 0.3));
 }
