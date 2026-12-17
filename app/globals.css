@@ -84,7 +84,7 @@
   --pcard-chip: #18181b;                     /* the chip body in the pinout */
   --pcard-qr: #fffdf8;                       /* QR tile: dark modules on light, in both themes */
   --pcard-qr-ink: #18181b;
-  --pcard-sheen: rgb(255 255 255 / 0.035);
+  --pcard-sheen: rgb(255 255 255 / 0.02);
   --pcard-ground: rgb(0 0 0 / 0.5);
 
   /* Hero terminal (HeroTerminal.tsx): the amber CRT. Light mode swaps it for "Paper Ember". */
@@ -173,7 +173,7 @@
   --pcard-chip: #ffffff;
   --pcard-qr: #ffffff;
   --pcard-qr-ink: #18181b;
-  --pcard-sheen: rgb(255 255 255 / 0.22);
+  --pcard-sheen: rgb(255 255 255 / 0.1);
   --pcard-ground: rgb(120 80 30 / 0.22);
 
   /* "Paper Ember" terminal: brown ink on warm paper (contrast on --term-bg in comments) */
@@ -407,7 +407,8 @@ body {
 
 /* ── Profile card (components/card/ProfileCard.tsx) ── */
 
-/* Floats gently; the ground shadow tightens and fades as it rises. Paused off-screen. */
+/* Floats gently; the ground shadow tightens and fades as it rises. Paused off-screen.
+   Only vertical movement: a rotated layer is resampled, which blurs the card's text. */
 .pcard-float {
   animation: pcard-float 6.5s ease-in-out infinite;
 }
@@ -418,8 +419,8 @@ body {
 }
 @keyframes pcard-float {
   /* centred on the resting position, so the card stays lined up with the box beside it */
-  0%, 100% { transform: translateY(0.3rem) rotate(-0.4deg); }
-  50% { transform: translateY(-0.3rem) rotate(0.4deg); }
+  0%, 100% { transform: translateY(0.3rem); }
+  50% { transform: translateY(-0.3rem); }
 }
 @keyframes pcard-ground {
   0%, 100% { transform: scaleX(1); opacity: 1; }

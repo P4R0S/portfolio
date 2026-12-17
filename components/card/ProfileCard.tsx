@@ -33,6 +33,8 @@ const HOVER_TILT = { x: 9, y: 13 }
 const CLICK_SLOP_PX = 5
 const THICKNESS_REM = 0.3
 const EDGE_SLICES = 7
+/** Within this many degrees of a face, the card counts as at rest (see `flat`). */
+const REST_DEG = 0.05
 
 /** Odd half-turns show the back. */
 const showsBack = (deg: number) => ((Math.round(deg / 180) % 2) + 2) % 2 === 1
@@ -68,6 +70,17 @@ export function ProfileCard({ className }: { className?: string }) {
 
   const [back, setBack] = useState(false)
   useMotionValueEvent(spinY, 'change', (v) => setBack(showsBack(v)))
+
+  // Perspective makes the browser resample the whole card, which softens text and the photo even
+  // when it is facing you squarely. So it is only on while the card is actually turned (dragged,
+  // flipping or leaning toward the cursor); at rest the card renders flat and sharp.
+  const [flat, setFlat] = useState(true)
+  const updateFlat = () => {
+    const y = rotateY.get()
+    setFlat(Math.abs(y - Math.round(y / 180) * 180) < REST_DEG && Math.abs(rotateX.get()) < REST_DEG)
+  }
+  useMotionValueEvent(rotateY, 'change', updateFlat)
+  useMotionValueEvent(rotateX, 'change', updateFlat)
 
   const anims = useRef<AnimationPlaybackControls[]>([])
   const touched = useRef(false)
@@ -201,7 +214,7 @@ export function ProfileCard({ className }: { className?: string }) {
       <div
         ref={stageRef}
         className="@container relative select-none touch-pan-y cursor-grab active:cursor-grabbing"
-        style={{ perspective: '80rem' }}
+        style={{ perspective: flat ? 'none' : '80rem' }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={(e) => endDrag(e, false)}
@@ -303,6 +316,7 @@ function Front() {
           alt="Parsa Rostamzadeh"
           fill
           sizes="(min-width: 768px) 14rem, 36vw"
+          quality={90}
           draggable={false}
           className="object-cover object-[60%_50%]"
         />
