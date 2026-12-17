@@ -50,7 +50,9 @@ Rules:
 - The hero terminal has its own `--term-*` palette: an amber CRT in dark mode and "Paper Ember" (brown ink
   on warm paper, burnt-orange prompt) in light mode.
 - These intentionally look the same in both themes: the 404 terminal, the CV sheet, the logo's chip body,
-  and the hobby cover labels.
+  the hobby cover labels, and the stickers on the profile card (`--stk-*`).
+- The profile card's stock is themed with `--pcard-*` tokens: graphite with fine slate circuit traces
+  (a few ember solder pads) in dark mode, off-white paper in light mode, and a faint sheen.
 
 ## Typography
 
@@ -88,6 +90,7 @@ Rules:
 | `SectionDivider` | Animated motif between home sections (`trace`, `wave`, `timeline`, `network`, `approx`) |
 | `CurvedArrow` | Hand-drawn arrow that points from the contact intro to the form |
 | `ScrollTimeline` / `TimelineDot` | Experience timeline that fills as you scroll |
+| `ProfileCard` | Two-sided 3D card in About: the professional front, a sticker-collage back (`components/card/`) |
 
 Buttons:
 - **Primary action:** `bg-cta text-cta-fg hover:bg-cta-hover`, `rounded-xl`, semibold.
@@ -108,6 +111,10 @@ never repeat the label. Errors appear inline under the field (`text-danger`, `ar
 - **Reduced motion:** framer-motion uses `MotionConfig reducedMotion="user"` plus `useReducedMotion()`
   for drawn strokes. CSS keyframes are shortened by the global `prefers-reduced-motion` rule.
   Everything must still look complete when it doesn't move.
+- **Profile card:** the one object that floats. It bobs slowly (CSS `pcard-float`, paused off-screen),
+  leans toward the mouse, turns on drag with momentum and springs to the nearest face, and flips on
+  click/tap or the Flip button. On first view it half-turns once to show it has a back. Under reduced
+  motion it doesn't float, lean or hint, and flips instantly.
 - Avoid fade-and-slide entrances on every element, animated backgrounds, and layout-shifting hovers.
 
 ## Checklist before shipping UI
