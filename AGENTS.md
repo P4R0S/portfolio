@@ -9,7 +9,7 @@
 - `app/page.tsx` composes the home page from section components in `components/sections/`, and computes the hero stats from `content/` server-side (passed to `Hero` as a prop).
 - Content is data-driven:
   - `content/projects.ts`, `content/experience.ts`, `content/publications.ts`, `content/hobbies.ts`, `content/cv.ts`
-  - Facts shared by the site and the CV (roles, dates, titles) must match between `content/experience.ts` and `content/cv.ts`.
+  - Facts shared by the site and the CV (roles, dates, titles) must match between `content/experience.ts` and `content/cv.ts`, and the profile card front (`PROFILE` in `components/card/ProfileCard.tsx`).
   - Skills lists live in `components/sections/Skills.tsx`; the terminal's `skills` output in `HeroTerminal.tsx` should be kept in sync with them.
   - Publications have an optional `status: 'under-review'` (shown as a badge, excluded from the "Papers Published" stat). Publications intentionally carry no PDF/DOI links.
 - Routes: `/`, `/cv`, `/hobbies`, plus `app/not-found.tsx` (branded 404).
@@ -28,7 +28,7 @@
 - Theming: two themes, dark (default, bare `:root`) and light (`:root[data-theme="light"]`), both defined as CSS variables in `app/globals.css` and exposed as utilities via `@theme inline` (`bg-bg`, `bg-surface`, `bg-raised`, `bg-btn`, `text-fg`, `text-fg-soft`, `text-fg-2`, `text-fg-3`, `text-accent-fg`, `border-line`, `bg-accent/10`, `text-warm`, `text-danger`, …). Inline styles use `var(--…)`. Never add raw palette classes (`text-slate-400`, `bg-white/5`, `text-orange-400`) or hex colors in components; add/extend a token with both a dark and a light value instead.
 - Use `--accent-fg` for orange text (passes contrast in light mode) and `--accent` for icons, borders and tints. Don't put opacity modifiers on text colors.
 - The initial theme is set before paint by the inline script in `app/layout.tsx` (saved choice in `localStorage.theme`, else OS preference); `components/ui/ThemeToggle.tsx` switches it. Use the `light:` variant only for one-offs a token can't express.
-- Look the same in both themes on purpose: `NotFoundTerminal`, the CV sheet, the logo's chip body, the hobby cover labels, and the profile card's stickers (`--stk-*`). The profile card itself is themed through `--pcard-*` tokens. `HeroTerminal` is themed through `--term-*` tokens: the amber CRT in dark mode, "Paper Ember" (brown ink on warm paper) in light mode.
+- Look the same in both themes on purpose: `NotFoundTerminal`, the CV sheet, the logo's chip body, the hobby cover labels, and the profile card's QR tile. The profile card itself is themed through `--pcard-*` tokens. `HeroTerminal` is themed through `--term-*` tokens: the amber CRT in dark mode, "Paper Ember" (brown ink on warm paper) in light mode.
 - There is no blog (removed deliberately); don't reintroduce MDX/blog tooling.
 - Keep anchor IDs aligned with the navbar links (`about`, `skills`, `projects`, `experience`, `publications`, `contact`).
 
@@ -46,6 +46,6 @@
 - `app/cv/*`, `components/cv/*`, `content/cv.ts`
 - `app/not-found.tsx`, `app/hobbies/page.tsx`, `app/opengraph-image.tsx`, `app/sitemap.ts`, `app/robots.ts`, `lib/site.ts`
 - `components/ui/Navbar.tsx`, `Footer.tsx`, `Logo.tsx`, `GlassCard.tsx`, `SectionWrapper.tsx`, `GradientText.tsx`, `BackgroundLayer.tsx`, `ExpandableText.tsx`, `NotFoundTerminal.tsx`, `ThemeToggle.tsx`, `SectionDivider.tsx`, `CurvedArrow.tsx`, `ScrollTimeline.tsx`
-- `components/card/ProfileCard.tsx` (the floating, flippable card in About), `components/card/Stickers.tsx` (vector stickers + their layout on the back)
+- `components/card/ProfileCard.tsx` (the floating, flippable card in About), `components/card/qr.ts` (the QR code for the back, as an SVG path; regenerate it if the URL changes)
 - `components/terminal/HeroTerminal.tsx`, `lib/terminal/*`, `lib/email/contactEmail.ts`, `content/*`
 - `design-system/parsa-portfolio/MASTER.md`
